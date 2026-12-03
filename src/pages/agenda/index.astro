@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AcaraItem from '../../components/AcaraItem.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import { semuaAcara } from '../../data/acara';
-import { site } from '../../data/site';
+import AgendaKosong from '../../components/AgendaKosong.astro';
 
 const { akan, lewat } = await semuaAcara();
 ---
@@ -20,9 +20,7 @@ const { akan, lewat } = await semuaAcara();
     <ul class="ev-list" id="ev-akan">
       {akan.map((a) => <AcaraItem a={a} />)}
     </ul>
-    <p class="ev-empty" id="ev-kosong" hidden={akan.length > 0}>
-      Belum ada agenda terjadwal. Ikuti kabar terbaru melalui <a class="tlink" href={site.whatsappHref}>WhatsApp kami</a>.
-    </p>
+    <AgendaKosong id="ev-kosong" hidden={akan.length > 0} />
   </section>
 
   <section class="wrap ev-sec ev-sec--past" id="ev-lewat-sec" hidden={lewat.length === 0}>

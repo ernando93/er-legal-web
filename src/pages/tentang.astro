@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { site } from '../data/site';
-import ruang from '../assets/photos/ruang-rapat.jpg';
-import jakarta from '../assets/photos/jakarta.jpg';
+import ruang from '../assets/foto/ruang-perpustakaan.jpg';
+import jakarta from '../assets/foto/timbangan-palu.jpg';
 
 // Sumber: Company Profile LawOn.id.
 const misi = [
@@ -24,14 +24,14 @@ const misi = [
   </div>
 
   <div class="wide-photo">
-    <Image src={ruang} alt="Ruang rapat kantor dengan dinding kaca" widths={[800, 1400, 1800]} sizes="100vw" loading="eager" />
+    <Image src={ruang} alt="Ruang perpustakaan hukum dengan meja baca" widths={[800, 1400, 1800]} sizes="100vw" loading="eager" />
   </div>
 
   <section class="wrap split story" data-reveal>
     <div class="split-head"><h2>Tentang LawOn.id</h2></div>
     <div class="story-body">
       <p class="lede">Kami percaya bahwa setiap pengetahuan membutuhkan proses untuk dipahami, setiap persoalan membutuhkan ketelitian untuk dianalisis, dan setiap solusi membutuhkan pendekatan yang tepat untuk menghasilkan manfaat.</p>
-      <p>Berangkat dari pemikiran tersebut, LawOn.id berkomitmen menghadirkan layanan hukum yang profesional, aplikatif, dan mudah diakses oleh masyarakat, profesional, maupun pelaku usaha.</p>
+      <p>Berangkat dari pemikiran tersebut, LawOn.id berkomitmen menghadirkan layanan hukum yang profesional, aplikatif, dan mudah diakses oleh masyarakat, praktisi hukum, akademisi, maupun pelaku usaha.</p>
       <p>Melalui edukasi hukum, kami menyediakan ruang pembelajaran untuk meningkatkan pengetahuan dan mengembangkan kompetensi di bidang hukum. Melalui konsultasi hukum, kami menghadirkan layanan yang responsif dan solutif. Melalui informasi hukum, kami menyediakan akses terhadap perkembangan regulasi, literatur, dan berbagai wawasan hukum yang relevan.</p>
       <p>Kami memandang hukum bukan sekadar kumpulan aturan yang harus dipahami, melainkan bidang keilmuan dan instrumen profesional yang membutuhkan penguasaan, ketelitian, serta kemampuan penerapan secara tepat.</p>
     </div>
@@ -70,7 +70,7 @@ const misi = [
   </section>
 
   <div class="wide-photo">
-    <Image src={jakarta} alt="Bundaran Hotel Indonesia di Jakarta dengan gedung tinggi di belakangnya" widths={[800, 1400, 1800]} sizes="100vw" />
+    <Image src={jakarta} alt="Timbangan keadilan, palu hakim, dan buku hukum di atas meja" widths={[800, 1400, 1800]} sizes="100vw" />
   </div>
 
   <ClosingCta judul={`${site.tagline}.`} />

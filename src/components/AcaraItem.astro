@@ -10,7 +10,7 @@ const foto = fotoAcara(a);
   <a href={`/agenda/${a.id}`}>
     <span class="ev-photo">
       {typeof foto === 'string'
-        ? <img src={foto} alt="" loading="lazy" />
+        ? <img class="is-poster" src={foto} alt="" loading="lazy" />
         : <Image src={foto} alt="" widths={[480, 800]} sizes="(max-width: 760px) 22rem, 12rem" />}
     </span>
     <span class="ev-date">

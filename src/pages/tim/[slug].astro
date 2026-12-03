@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Portrait from '../../components/Portrait.astro';
-import { tim, type Anggota } from '../../data/tim';
+import { timBerprofil as tim, type Anggota } from '../../data/tim';
 
 export function getStaticPaths() {
   return tim.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -17,7 +17,7 @@ const { a } = Astro.props as { a: Anggota };
     </div>
   </div>
   <div class="wrap profile">
-    <div><Portrait inisial={a.inisial} warna={a.warna} /></div>
+    <div><Portrait a={a} /></div>
     <div class="profile-body">
       {a.bio.map((p, i) => <p class={i === 0 ? 'lede' : ''}>{p}</p>)}
       <h2>Fokus</h2>

@@ -1,0 +1,17 @@
+---
+// Logo mitra LawOn.id, tampil di beranda tepat di atas footer.
+import { Image } from 'astro:assets';
+import logoUgm from '../assets/mitra/ugm-pusat-mediasi.png';
+import logoPegadaian from '../assets/mitra/pegadaian.png';
+
+const mitra = [
+  { logo: logoUgm, nama: 'Universitas Gadjah Mada dan Pusat Mediasi Indonesia' },
+  { logo: logoPegadaian, nama: 'Pegadaian' },
+];
+---
+<section class="mitra" aria-labelledby="judul-mitra">
+  <div class="wrap mitra-in">
+    <h2 id="judul-mitra">Mitra kami</h2>
+    {mitra.map((m) => <Image src={m.logo} alt={m.nama} height={52} densities={[1, 2]} />)}
+  </div>
+</section>

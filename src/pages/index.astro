@@ -6,33 +6,38 @@ import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import AlurKonsultasi from '../components/AlurKonsultasi.astro';
+import AgendaKosong from '../components/AgendaKosong.astro';
 import AcaraItem from '../components/AcaraItem.astro';
 import { semuaAcara } from '../data/acara';
 import { site, tanggal } from '../data/site';
 import { layanan } from '../data/layanan';
-import { tim } from '../data/tim';
-import rapat from '../assets/photos/rapat.jpg';
-import tandaTangan from '../assets/photos/tanda-tangan.jpg';
-import buku from '../assets/photos/buku.jpg';
+import { tim, timBerprofil } from '../data/tim';
+import fotoHero from '../assets/foto/timbangan-palu.jpg';
+import tandaTangan from '../assets/foto/tanda-tangan-dokumen.jpg';
+import buku from '../assets/foto/meja-buku-laptop.jpg';
+import Mitra from '../components/Mitra.astro';
 
 const artikel = (await getCollection('artikel')).sort((a, b) => +b.data.date - +a.data.date);
 const [utama, ...lain] = artikel;
 const [pendiri, ...anggota] = tim;
-const agenda = (await semuaAcara()).akan.slice(0, 2);
+const adaProfil = (slug: string) => timBerprofil.some((a) => a.slug === slug);
+const semua = await semuaAcara();
+const agenda = semua.akan.slice(0, 2);
+const adaAgenda = semua.akan.length + semua.lewat.length > 0;
 
-// Tiga kelompok sasaran dari company profile. Urutan sesuai permintaan klien: pelaku usaha, profesional, masyarakat.
+// Tiga kelompok sasaran. Teks dan urutan dari koreksi klien (Koreksi Website.pdf, Des 2026).
 const sasaran = [
   {
-    siapa: 'Pelaku usaha',
-    isi: 'Menjaga kegiatan usaha tetap sesuai aturan, dari penyusunan kontrak sampai kepatuhan regulasi.',
+    siapa: 'Pelaku Usaha / Perusahaan',
+    isi: 'Menjaga kesehatan hukum perusahaan, memastikan kepatuhan terhadap regulasi, dan meminimalkan risiko bisnis. Mendukung pengambilan keputusan bisnis yang tepat serta pertumbuhan usaha yang berkelanjutan.',
   },
   {
     siapa: 'Profesional',
-    isi: 'Mengembangkan kompetensi lewat kelas dan pelatihan, serta mengakses referensi hukum yang kredibel.',
+    isi: 'Meningkatkan kompetensi dan kapasitas profesional melalui edukasi, pelatihan, dan akses terhadap informasi hukum yang kredibel. Mendukung pengembangan karier serta meningkatkan daya saing dalam dunia profesional.',
   },
   {
-    siapa: 'Masyarakat',
-    isi: 'Memahami hak dan kewajiban, serta mendapat arahan awal atas persoalan hukum yang dihadapi.',
+    siapa: 'Umum',
+    isi: 'Meningkatkan pemahaman dan kesadaran hukum, mengenali hak dan kewajiban, serta memperoleh akses terhadap informasi dan konsultasi hukum. Membantu masyarakat mengambil langkah yang tepat dalam menghadapi berbagai persoalan hukum.',
   },
 ];
 ---
@@ -41,14 +46,14 @@ const sasaran = [
     <div class="hero-copy">
       <p class="eyebrow">{site.tagline}</p>
       <h1>Edukasi, konsultasi, dan informasi hukum dalam satu wadah.</h1>
-      <p class="lede">LawOn.id adalah platform layanan hukum yang dikelola {site.entity}. Kami menghadirkan layanan hukum yang profesional, aplikatif, dan mudah diakses oleh masyarakat, profesional, maupun pelaku usaha.</p>
+      <p class="lede">LawOn.id adalah platform layanan hukum yang dikelola oleh {site.entity}. Kami menghadirkan layanan hukum yang profesional, aplikatif, dan mudah diakses oleh masyarakat, praktisi hukum, akademisi, maupun pelaku usaha.</p>
       <div class="hero-act">
         <a class="btn" href="/kontak">Konsultasi hukum</a>
         <a class="tlink" href="/layanan">Lihat semua layanan</a>
       </div>
     </div>
     <figure class="hero-photo">
-      <Image src={rapat} alt="Beberapa orang berdiskusi sambil mencatat di meja kayu" widths={[480, 800, 1200]} sizes="(max-width: 880px) 100vw, 42vw" loading="eager" fetchpriority="high" />
+      <Image src={fotoHero} alt="Timbangan keadilan dan palu hakim di atas meja kerja" widths={[480, 800, 1200]} sizes="(max-width: 880px) 100vw, 42vw" loading="eager" fetchpriority="high" />
     </figure>
   </div>
   <div class="facts">
@@ -61,7 +66,7 @@ const sasaran = [
   </div>
 
   <section class="wrap audience" data-reveal>
-    <h2 class="audience-title">Untuk siapa LawOn.id</h2>
+    <h2 class="audience-title">Untuk siapa LawOn.id?</h2>
     <ul class="audience-list">
       {sasaran.map((s) => (
         <li>
@@ -117,7 +122,7 @@ const sasaran = [
   </section>
 
   <section class="stance" data-reveal>
-    <Image src={tandaTangan} alt="Tangan menandatangani dokumen dengan pena" widths={[600, 1000, 1400]} sizes="(max-width: 880px) 100vw, 50vw" />
+    <Image src={tandaTangan} alt="Tangan menandatangani dokumen hukum di samping timbangan keadilan" widths={[600, 1000, 1400]} sizes="(max-width: 880px) 100vw, 50vw" />
     <div class="stance-copy">
       <p class="eyebrow">Visi</p>
       <blockquote>Menjadi platform layanan hukum yang profesional, inovatif, dan terpercaya.</blockquote>
@@ -129,34 +134,43 @@ const sasaran = [
   {pendiri && (
   <section class="wrap s-team" data-reveal>
     <div class="team-head">
-      <h2>Orang di balik LawOn.id</h2>
-      <a class="tlink" href="/tim">Seluruh tim</a>
+      <h2>Sosok di balik LawOn.id</h2>
+      {timBerprofil.length > 1 && <a class="tlink" href="/tim">Seluruh tim</a>}
     </div>
-    <div class="team-feature">
-      <a href={`/tim/${pendiri.slug}`}><Portrait inisial={pendiri.inisial} warna={pendiri.warna} /></a>
+    <div class:list={["team-feature", { "team-feature--solo": anggota.length === 0 }]}>
+      {adaProfil(pendiri.slug)
+        ? <a href={`/tim/${pendiri.slug}`}><Portrait a={pendiri} /></a>
+        : <Portrait a={pendiri} />}
       <div>
-        <a href={`/tim/${pendiri.slug}`}><h3>{pendiri.nama}, {pendiri.gelar}</h3></a>
+        {adaProfil(pendiri.slug)
+          ? <a href={`/tim/${pendiri.slug}`}><h3>{pendiri.nama}, {pendiri.gelar}</h3></a>
+          : <h3>{pendiri.nama}, {pendiri.gelar}</h3>}
         <p class="team-role">{pendiri.jabatan}</p>
         <p class="lede">{pendiri.ringkas}</p>
-        <ul class="team-list">
-          {anggota.map((a) => (
-            <li><a href={`/tim/${a.slug}`}><strong>{a.nama}</strong><span>{a.jabatan}</span></a></li>
-          ))}
-        </ul>
+        {anggota.length === 0 && <a class="btn team-cta" href="/kontak">Konsultasi dengan kami</a>}
+        {anggota.length > 0 && (
+          <ul class="team-list">
+            {anggota.map((a) => (
+              <li>{adaProfil(a.slug)
+                ? <a href={`/tim/${a.slug}`}><strong>{a.nama}</strong><span>{a.jabatan}</span></a>
+                : <div><strong>{a.nama}</strong><span>{a.jabatan}</span></div>}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   </section>
   )}
 
-  {agenda.length > 0 && (
+  {adaAgenda && (
     <section class="wrap s-agenda" data-reveal>
       <div class="alur-head">
-        <h2>Agenda terdekat</h2>
+        <h2>Agenda</h2>
         <a class="tlink" href="/agenda">Semua agenda</a>
       </div>
-      <ul class="ev-list">
-        {agenda.map((a) => <AcaraItem a={a} />)}
-      </ul>
+      {agenda.length > 0
+        ? <ul class="ev-list">{agenda.map((a) => <AcaraItem a={a} />)}</ul>
+        : <AgendaKosong />}
     </section>
   )}
 
@@ -166,7 +180,7 @@ const sasaran = [
       <h2>Publikasi hukum</h2>
       <div class="articles-grid">
         <a class="a-feature" href={`/artikel/${utama.id}`}>
-          <Image src={buku} alt="Tumpukan buku dan pena di atas meja" widths={[600, 1000]} sizes="(max-width: 880px) 100vw, 55vw" />
+          <Image src={buku} alt="Buku hukum, catatan, dan laptop di atas meja kerja" widths={[600, 1000]} sizes="(max-width: 880px) 100vw, 55vw" />
           <p class="a-meta">{utama.data.category}, {tanggal(utama.data.date)}</p>
           <h3>{utama.data.title}</h3>
           <p class="muted">{utama.data.excerpt}</p>
@@ -188,4 +202,5 @@ const sasaran = [
   )}
 
   <ClosingCta />
+  <Mitra />
 </Base>

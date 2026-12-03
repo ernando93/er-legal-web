@@ -13,7 +13,8 @@ import { layanan } from '../data/layanan';
   </div>
 
   <div class="wrap contact">
-    <form id="form-kontak">
+    <form id="form-kontak" data-wa={site.whatsappHref.split('?')[0]} data-key={site.formKey}>
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="field-row">
         <div class="field">
           <label for="nama">Nama</label>
@@ -47,8 +48,13 @@ import { layanan } from '../data/layanan';
         <input id="setuju" type="checkbox" required />
         <label for="setuju">Saya setuju data ini digunakan untuk menanggapi permintaan saya, sesuai <a href="/kebijakan-privasi">Kebijakan Privasi</a>. Mengirim formulir ini belum merupakan perjanjian layanan.</label>
       </div>
-      <button class="btn" type="submit">Kirim</button>
-      <p class="form-status" id="status" role="status" hidden>Ini versi demo, jadi pesan Anda tidak dikirim atau disimpan.</p>
+      <div class="form-act">
+        {site.formKey && (
+          <button class="btn" type="submit" data-kirim="email"><Icon name="envelope-simple" size={20} />Kirim lewat Email</button>
+        )}
+        <button class:list={['btn', { 'btn--garis': site.formKey }]} type="submit" data-kirim="wa"><Icon name="whatsapp-logo" size={20} />Kirim lewat WhatsApp</button>
+      </div>
+      <p class="form-status" id="status" role="status" hidden></p>
     </form>
 
     <div class="contact-side">
@@ -70,9 +76,53 @@ import { layanan } from '../data/layanan';
 <script>
   const form = document.getElementById('form-kontak') as HTMLFormElement | null;
   const status = document.getElementById('status');
-  form?.addEventListener('submit', (e) => {
+  // Formulir bisa dikirim ke email (Web3Forms, bila site.formKey diisi) atau dibuka di WhatsApp pengunjung.
+  const tampil = (pesan: string, gagal = false) => {
+    if (!status) return;
+    status.textContent = pesan;
+    status.classList.toggle('is-gagal', gagal);
+    status.hidden = false;
+  };
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (status) status.hidden = false;
-    form.reset();
+    const tombol = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+    const lewat = tombol?.dataset.kirim ?? (form.dataset.key ? 'email' : 'wa');
+    const isian = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type=checkbox]), select, textarea'))
+      .filter((el) => el.value.trim() !== '');
+    const label = (el: Element) => form.querySelector(`label[for="${el.id}"]`)?.textContent?.trim() ?? el.id;
+
+    if (lewat === 'wa') {
+      const baris = isian.map((el) => `${label(el)}: ${el.value.trim()}`);
+      const teks = ['Halo LawOn.id, saya mengirim pesan dari website.', '', ...baris].join('\n');
+      window.open(`${form.dataset.wa}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+      tampil('Pesan Anda sudah kami buka di WhatsApp. Tekan kirim di WhatsApp agar pesan sampai ke tim kami.');
+      return;
+    }
+
+    const data: Record<string, string> = {
+      access_key: form.dataset.key ?? '',
+      subject: 'Pesan baru dari website LawOn.id',
+      from_name: 'Website LawOn.id',
+    };
+    isian.forEach((el) => (data[el.name === 'email' ? 'email' : label(el)] = el.value.trim()));
+    const bot = form.querySelector<HTMLInputElement>('.botcheck');
+    if (bot?.checked) return;
+    tombol?.setAttribute('disabled', '');
+    tampil('Mengirim pesan...');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const hasil = await res.json();
+      if (!res.ok || !hasil.success) throw new Error(hasil.message);
+      form.reset();
+      tampil('Terima kasih, pesan Anda sudah kami terima. Tim kami akan segera menghubungi Anda.');
+    } catch {
+      tampil('Maaf, pesan gagal terkirim. Silakan coba lagi, atau kirim lewat WhatsApp.', true);
+    } finally {
+      tombol?.removeAttribute('disabled');
+    }
   });
 </script>

@@ -1,18 +1,18 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { site } from './site';
-import ruangRapat from '../assets/photos/ruang-rapat.jpg';
-import rapat from '../assets/photos/rapat.jpg';
-import buku from '../assets/photos/buku.jpg';
-import perpustakaan from '../assets/photos/perpustakaan.jpg';
+import seminar from '../assets/foto/seminar.jpg';
+import konsultasi from '../assets/foto/konsultasi.jpg';
+import digital from '../assets/foto/layanan-digital.jpg';
+import stillLife from '../assets/foto/still-life.jpg';
 
 export type Acara = CollectionEntry<'acara'>;
 
 // Gambar di daftar agenda: poster dari admin, atau foto bawaan sesuai jenis acara.
-const bawaan: Record<string, ImageMetadata> = { Kelas: ruangRapat, Pelatihan: rapat, Webinar: buku, Seminar: perpustakaan, Diskusi: rapat };
+const bawaan: Record<string, ImageMetadata> = { Kelas: seminar, Pelatihan: seminar, Webinar: digital, Seminar: seminar, Diskusi: konsultasi };
 // Gambar slider di halaman acara: poster (bila ditampilkan) lalu foto detail.
 export const slideAcara = (a: Acara) => [...(a.data.tampilkan_poster && a.data.poster ? [a.data.poster] : []), ...a.data.foto];
-export const fotoAcara = (a: Acara): string | ImageMetadata => a.data.poster ?? bawaan[a.data.jenis] ?? ruangRapat;
+export const fotoAcara = (a: Acara): string | ImageMetadata => a.data.poster ?? bawaan[a.data.jenis] ?? stillLife;
 
 // "09.00" atau "9:00" menjadi [9, 0].
 const jam = (s?: string) => {

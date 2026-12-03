@@ -4,9 +4,9 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import { tanggal } from '../../data/site';
-import buku from '../../assets/photos/buku.jpg';
-import perpustakaan from '../../assets/photos/perpustakaan.jpg';
-import dokumen from '../../assets/photos/dokumen.jpg';
+import buku from '../../assets/foto/meja-buku-laptop.jpg';
+import perpustakaan from '../../assets/foto/timbangan-palu.jpg';
+import dokumen from '../../assets/foto/tanda-tangan-dokumen.jpg';
 
 export async function getStaticPaths() {
   const all = (await getCollection('artikel')).sort((a, b) => +b.data.date - +a.data.date);
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 }
 const { entry, lain } = Astro.props;
 const { Content } = await render(entry);
-const foto = { Kontrak: buku, Sengketa: perpustakaan, Ketenagakerjaan: dokumen }[entry.data.category as string] ?? buku;
+const foto = { Kontrak: dokumen, Sengketa: perpustakaan, Ketenagakerjaan: buku }[entry.data.category as string] ?? buku;
 
 // Perkiraan waktu baca: sekitar 200 kata per menit.
 const kata = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
@@ -52,7 +52,7 @@ const shareLi = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURI
         <a href={shareLi} target="_blank" rel="noopener">LinkedIn</a>
         <button type="button" id="salin" data-url={url}>Salin tautan</button>
       </div>
-      <p class="demo-note">Artikel contoh untuk demo dan belum ditinjau. Tulisan ini informasi umum, bukan nasihat hukum untuk kasus tertentu.</p>
+      <p class="demo-note">Tulisan ini informasi umum, bukan nasihat hukum untuk kasus tertentu.</p>
     </div>
   </article>
 

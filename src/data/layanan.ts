@@ -12,9 +12,8 @@ export const layanan: Layanan[] = [
   {
     slug: 'edukasi-hukum',
     title: 'Edukasi Hukum',
-    short:
-      'Program pembelajaran yang terstruktur, aplikatif, dan relevan dengan kebutuhan masyarakat maupun dunia usaha.',
-    untuk: 'Kelas Litigasi, Korporasi, Kepatuhan, serta Pelatihan dan Sertifikasi',
+    short: 'Program pelatihan yang terstruktur, aplikatif, dan relevan dengan kebutuhan dunia usaha dan masyarakat umum.',
+    untuk: 'Kelas Litigasi, Kelas Korporasi, Kelas Kepatuhan serta Pelatihan dan Sertifikasi Profesi',
     intro: [
       'Meningkatkan pemahaman dan kompetensi hukum melalui program pembelajaran yang terstruktur, aplikatif, dan relevan dengan kebutuhan masyarakat maupun dunia usaha.',
     ],
@@ -42,7 +41,7 @@ export const layanan: Layanan[] = [
     title: 'Konsultasi Hukum',
     short:
       'Layanan yang responsif, profesional, dan solutif untuk membantu klien memahami serta menyelesaikan permasalahan hukum.',
-    untuk: 'Legal Opinion, Legal Due Diligence, Legal Drafting, Legal Review, Konsultasi',
+    untuk: 'Legal Opinion, Legal Due Diligence, Legal Drafting, Legal Review, Konsultasi (Langsung dan/atau Daring)',
     intro: [
       'Memberikan layanan konsultasi hukum yang responsif, profesional, dan solutif untuk membantu klien memahami serta menyelesaikan berbagai permasalahan hukum.',
     ],
@@ -64,7 +63,7 @@ export const layanan: Layanan[] = [
         isi: 'Penelaahan dan evaluasi dokumen hukum untuk memastikan kesesuaian, kejelasan, serta perlindungan kepentingan hukum klien.',
       },
       {
-        nama: 'Konsultasi Langsung dan Daring',
+        nama: 'Konsultasi (Langsung dan/atau Daring)',
         isi: 'Pemberian tanggapan dan arahan awal atas permasalahan hukum yang dihadapi klien.',
       },
     ],

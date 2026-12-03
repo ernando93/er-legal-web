@@ -1,5 +1,5 @@
 // Data perusahaan. Ganti di sini, semua halaman ikut berubah.
-// Sumber: Company Profile LawOn.id. Nomor WhatsApp dan email belum diberikan client, jadi masih contoh.
+// Sumber: Company Profile LawOn.id. Email dari klien (Des 2026). Nomor WhatsApp belum diberikan, jadi masih contoh.
 export const site = {
   name: 'LawOn.id',
   entity: 'PT Solusi Aksara Hukum',
@@ -8,7 +8,12 @@ export const site = {
   whatsappHref:
     'https://wa.me/6280000000000?text=' +
     encodeURIComponent('Halo LawOn.id, saya ingin bertanya tentang layanan Anda.'),
-  email: 'halo@lawon.example',
+  email: 'lawon.idoffice@gmail.com',
+  // Kunci Web3Forms (web3forms.com) agar formulir kontak terkirim ke `email`. Kunci ini memang publik.
+  // Selama kosong, formulir hanya bisa dikirim lewat WhatsApp.
+  formKey: '',
+  // Dari poster resmi acara LawOn.id.
+  instagram: 'lawon.id_official',
   address: [
     'Next Office, Menara Agrinas Palma Lantai 15 Unit 15-03',
     'Jl. H.R. Rasuna Said Kav. VI No. 9 Blok X2',

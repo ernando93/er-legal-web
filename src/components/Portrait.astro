@@ -1,8 +1,15 @@
 ---
-// Pengganti foto anggota tim. Saat foto asli tersedia, ganti panel ini dengan <Image />.
-const { inisial, warna } = Astro.props;
+// Foto anggota tim. Bila belum ada foto, tampil panel inisial berwarna.
+import { Image } from 'astro:assets';
+import type { Anggota } from '../data/tim';
+
+const { a } = Astro.props as { a: Anggota };
 ---
-<div class={`portrait portrait--${warna}`} role="img" aria-label="Foto menyusul">
-  <span class="portrait-init">{inisial}</span>
-  <span class="portrait-note">Foto menyusul</span>
-</div>
+{a.foto ? (
+  <Image class="portrait portrait--foto" src={a.foto} alt={`Foto ${a.nama}`} widths={[320, 520, 800]} sizes="(max-width: 880px) 260px, 30vw" />
+) : (
+  <div class={`portrait portrait--${a.warna}`} role="img" aria-label="Foto menyusul">
+    <span class="portrait-init">{a.inisial}</span>
+    <span class="portrait-note">Foto menyusul</span>
+  </div>
+)}

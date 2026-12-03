@@ -1,0 +1,17 @@
+---
+// Pesan saat belum ada agenda yang akan datang (halaman Agenda dan beranda).
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const { id, hidden = false } = Astro.props;
+---
+<div class="ev-empty" id={id} hidden={hidden}>
+  <Icon name="clock" size={28} />
+  <div>
+    <h3>Belum ada agenda terdekat</h3>
+    <p>Saat ini belum ada kelas atau pelatihan yang dijadwalkan. Jadwal berikutnya akan kami umumkan di halaman ini.</p>
+    <div class="ev-empty-act">
+      <a class="tlink" href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">Ikuti kabar terbaru di Instagram @{site.instagram}</a>
+    </div>
+  </div>
+</div>
