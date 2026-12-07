@@ -1,5 +1,5 @@
 # Panel admin LawOn.id (Pages CMS, https://pagescms.org).
-# Admin mengisi formulir, Pages CMS menyimpan file ke repo, lalu GitHub Actions membangun ulang website.
+# Admin mengisi formulir, Pages CMS menyimpan file ke repo, lalu Cloudflare Pages membangun ulang website (sekitar 1-2 menit).
 
 media:
   input: public/uploads

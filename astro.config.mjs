@@ -3,8 +3,8 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Di GitHub Pages website berada di bawah /er-legal-web.
-// Variabel ini hanya diisi saat deploy, jadi localhost tetap di alamat utama.
+// Opsional: build di bawah subfolder (dulu untuk demo GitHub Pages /er-legal-web).
+// Website live di Cloudflare Pages (lawon.id) tidak memakai ini.
 const base = process.env.BASE_PATH;
 
 // Menambahkan awalan alamat ke link internal yang ditulis manual.
@@ -28,8 +28,8 @@ const prefixLinks = {
 };
 
 export default defineConfig({
-  // Alamat utama website, dipakai untuk preview link. Ganti saat pindah ke domain sendiri.
-  site: process.env.SITE_URL || 'https://ernando93.github.io',
+  // Alamat utama website, dipakai untuk preview link dan data mesin pencari.
+  site: process.env.SITE_URL || 'https://lawon.id',
   base: base || undefined,
   integrations: base ? [prefixLinks] : [],
   devToolbar: { enabled: false },

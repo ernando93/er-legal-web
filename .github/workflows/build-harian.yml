@@ -1,0 +1,17 @@
+name: Build ulang harian
+
+# Website di-host di Cloudflare Pages (lawon.id). Setiap push ke main sudah otomatis dibangun oleh Cloudflare.
+# Workflow ini hanya memicu build ulang tiap hari pukul 00.05 WIB, supaya acara yang sudah lewat
+# pindah ke "Sudah berlangsung". URL deploy hook disimpan di secret CF_DEPLOY_HOOK.
+
+on:
+  schedule:
+    - cron: '5 17 * * *'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Panggil deploy hook Cloudflare Pages
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK }}"
