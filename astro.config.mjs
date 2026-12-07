@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,10 +28,21 @@ const prefixLinks = {
   },
 };
 
+// Halaman yang sedang kosong (Publikasi tanpa artikel, Tim tanpa profil) diberi noindex
+// dan tidak dimasukkan ke sitemap. Begitu ada isinya, otomatis ikut lagi.
+const bisaDiindeks = (page) => {
+  try {
+    return !readFileSync(`dist${new URL(page).pathname}index.html`, 'utf8').includes('name="robots" content="noindex"');
+  } catch {
+    return true;
+  }
+};
+
 export default defineConfig({
   // Alamat utama website, dipakai untuk preview link dan data mesin pencari.
   site: process.env.SITE_URL || 'https://lawon.id',
   base: base || undefined,
-  integrations: base ? [prefixLinks] : [],
+  // sitemap-index.xml untuk Google Search Console.
+  integrations: base ? [sitemap({ filter: bisaDiindeks }), prefixLinks] : [sitemap({ filter: bisaDiindeks })],
   devToolbar: { enabled: false },
 });

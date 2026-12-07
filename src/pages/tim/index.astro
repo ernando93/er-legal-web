@@ -4,7 +4,7 @@ import Portrait from '../../components/Portrait.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import { timBerprofil as tim } from '../../data/tim';
 ---
-<Base title="Tim" description="Praktisi, pengajar, dan konsultan LawOn.id.">
+<Base title="Tim" noindex={tim.length === 0} description="Praktisi, pengajar, dan konsultan LawOn.id.">
   <div class="page-head">
     <div class="wrap page-head-in">
       <h1>Tim</h1>

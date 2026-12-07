@@ -5,7 +5,7 @@ import { tanggal } from '../../data/site';
 
 const artikel = (await getCollection('artikel')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Publikasi" description="Artikel, kajian, dan analisis hukum dari LawOn.id.">
+<Base title="Publikasi" noindex={artikel.length === 0} description="Artikel, kajian, dan analisis hukum dari LawOn.id.">
   <div class="page-head">
     <div class="wrap page-head-in">
       <h1>Publikasi</h1>

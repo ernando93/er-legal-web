@@ -1,3 +1,4 @@
-# Versi demo. Hapus aturan ini saat website live.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://lawon.id/sitemap-index.xml
