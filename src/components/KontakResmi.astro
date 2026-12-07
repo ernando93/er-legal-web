@@ -1,0 +1,13 @@
+---
+// Blok kontak resmi di akhir Disclaimer dan Kebijakan Privasi (teks dari klien, 6 Des 2026).
+import { site } from '../data/site';
+const { subjek } = Astro.props;
+---
+<div class="doc-kontak">
+  <p><strong>{site.entity.toUpperCase()}</strong></p>
+  <p><span class="lab">Alamat kantor</span>{site.address.join(', ')}.</p>
+  <p><span class="lab">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p><span class="lab">Website</span><a href="/">LawOn.id</a></p>
+  <p><span class="lab">WhatsApp</span><a href={site.whatsappHref}>{site.whatsappDisplay}</a></p>
+  {subjek && <p><span class="lab">Subjek email</span>{subjek}</p>}
+</div>

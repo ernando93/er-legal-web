@@ -3,7 +3,7 @@ title: "Kelas Korporasi: When Data Becomes a Legal Risk"
 excerpt: Pelindungan data pribadi dalam praktik hukum dan bisnis, dari prinsip dan regulasi sampai pencegahan dan penanganan pelanggaran data.
 jenis: Kelas
 tanggal: 2026-11-27
-mulai: "13.00"
+mulai: "13.30"
 selesai: ""
 format: Online
 lokasi: Zoom

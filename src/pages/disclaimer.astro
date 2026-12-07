@@ -1,12 +1,73 @@
 ---
+// Teks resmi dari klien (Disclaimer LawOn.id.pdf, 6 Des 2026). Ubah hanya atas permintaan klien.
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import KontakResmi from '../components/KontakResmi.astro';
 ---
 <Base title="Disclaimer">
   <div class="page-head"><div class="wrap"><h1>Disclaimer</h1></div></div>
   <div class="wrap doc">
-    <p>Informasi, artikel, dan materi di website {site.name} bersifat umum dan tidak dimaksudkan sebagai nasihat hukum untuk keadaan tertentu.</p>
-    <p>Membaca website ini, mengisi formulir, atau mengirim pesan kepada kami tidak dengan sendirinya menimbulkan hubungan layanan. Hubungan tersebut baru terbentuk melalui kesepakatan tertulis.</p>
-    <p>Peraturan dapat berubah. Kami berupaya menjaga informasi tetap akurat, tetapi tidak menjamin seluruh isi selalu mutakhir.</p>
+    <p class="doc-tgl">Terakhir diperbarui: 6 Desember 2026</p>
+
+    <h2>1. Pendahuluan</h2>
+    <p>Selamat datang di LawOn.id.</p>
+    <p>LawOn.id merupakan platform informasi, edukasi, publikasi, dan pengembangan pengetahuan di bidang hukum yang dikelola oleh <strong>PT Solusi Aksara Hukum</strong>.</p>
+    <p>Website LawOn.id menyediakan berbagai informasi dan konten yang berkaitan dengan perkembangan hukum, artikel dan publikasi hukum, informasi layanan, agenda kegiatan, seminar, pelatihan, sertifikasi, serta kegiatan pengembangan kompetensi di bidang hukum.</p>
+    <p>Disclaimer ini disusun sebagai bentuk transparansi kepada setiap pengunjung mengenai sifat informasi, ketentuan penggunaan konten, serta batasan tanggung jawab dalam mengakses dan menggunakan website LawOn.id.</p>
+    <p>Dengan mengakses dan menggunakan website LawOn.id, pengunjung dianggap telah membaca dan memahami ketentuan dalam Disclaimer ini.</p>
+
+    <h2>2. Sifat Informasi dan Publikasi Hukum</h2>
+    <p>Seluruh informasi, artikel, tulisan, opini, analisis, kajian, materi edukasi, dan publikasi yang tersedia pada website LawOn.id disediakan untuk tujuan informasi, pendidikan, referensi, dan pengembangan wawasan hukum.</p>
+    <p>Informasi yang dipublikasikan melalui website ini tidak dengan sendirinya merupakan nasihat hukum (<em>legal advice</em>), pendapat hukum (<em>legal opinion</em>), konsultasi hukum profesional, maupun layanan bantuan hukum yang diberikan berdasarkan pemeriksaan dan analisis terhadap fakta, dokumen, serta keadaan hukum tertentu.</p>
+    <p>Setiap permasalahan hukum memiliki karakteristik dan keadaan yang berbeda. Oleh karena itu, informasi yang tersedia pada website LawOn.id tidak dimaksudkan untuk menggantikan kebutuhan konsultasi atau pendampingan hukum yang mempertimbangkan kondisi konkret masing-masing pihak.</p>
+    <p>Pengunjung disarankan untuk melakukan konsultasi dengan tenaga profesional atau pihak yang memiliki kompetensi sesuai dengan kebutuhan sebelum mengambil keputusan atau melakukan tindakan hukum berdasarkan informasi yang diperoleh dari website ini.</p>
+
+    <h2>3. Akurasi dan Kemutakhiran Informasi</h2>
+    <p>PT Solusi Aksara Hukum berupaya menyajikan informasi secara akurat, relevan, dan dapat dipertanggungjawabkan dengan mengacu pada sumber yang relevan, termasuk peraturan perundang-undangan, putusan pengadilan, literatur hukum, dokumen resmi, dan referensi lainnya.</p>
+    <p>Meskipun demikian, perkembangan hukum dapat terjadi sewaktu-waktu, termasuk perubahan peraturan perundang-undangan, putusan pengadilan, kebijakan pemerintah, maupun perkembangan interpretasi dan praktik hukum.</p>
+    <p>Dengan demikian, PT Solusi Aksara Hukum tidak menjamin bahwa seluruh informasi yang tersedia pada website LawOn.id selalu lengkap, mutakhir, bebas dari kekeliruan, atau sesuai untuk setiap kebutuhan dan keadaan tertentu.</p>
+    <p>Pengunjung tetap bertanggung jawab untuk melakukan verifikasi terhadap sumber hukum primer dan ketentuan yang berlaku sebelum menggunakan informasi tersebut sebagai dasar pengambilan keputusan.</p>
+    <p>Apabila ditemukan kekeliruan atau ketidaksesuaian informasi, pengunjung dapat menyampaikan pemberitahuan melalui kontak resmi LawOn.id untuk dilakukan peninjauan dan tindak lanjut yang diperlukan.</p>
+
+    <h2>4. Artikel, Opini, dan Kontribusi Penulis</h2>
+    <p>Konten yang dipublikasikan pada website LawOn.id dapat berasal dari PT Solusi Aksara Hukum, penulis, kontributor, narasumber, praktisi, akademisi, maupun pihak lainnya.</p>
+    <p>Pandangan, pendapat, interpretasi, dan argumentasi hukum yang disampaikan dalam suatu artikel atau tulisan merupakan tanggung jawab penulis atau kontributor yang bersangkutan, kecuali secara tegas dinyatakan sebagai pernyataan resmi PT Solusi Aksara Hukum.</p>
+    <p>Publikasi suatu artikel atau tulisan tidak serta-merta menunjukkan bahwa PT Solusi Aksara Hukum menyetujui seluruh pandangan, pendapat, atau interpretasi yang disampaikan di dalamnya.</p>
+    <p>PT Solusi Aksara Hukum dapat melakukan peninjauan, penyuntingan, penundaan, atau penolakan publikasi terhadap materi yang dianggap tidak sesuai dengan standar editorial, kepatutan, dan ketentuan peraturan perundang-undangan.</p>
+
+    <h2>5. Informasi Layanan, Agenda, Seminar, Pelatihan, dan Sertifikasi</h2>
+    <p>Informasi mengenai layanan, agenda, seminar, pelatihan, webinar, sertifikasi, dan kegiatan lainnya yang dipublikasikan melalui LawOn.id disediakan sebagai sarana informasi bagi masyarakat.</p>
+    <p>Pelaksanaan setiap layanan dan kegiatan mengikuti ketentuan khusus yang ditetapkan oleh penyelenggara, termasuk persyaratan peserta, jadwal, biaya, mekanisme pendaftaran, metode pelaksanaan, ketentuan pembatalan, serta persyaratan penerbitan sertifikat apabila relevan.</p>
+    <p>Dalam hal terdapat perubahan jadwal, mekanisme, biaya, atau persyaratan kegiatan, PT Solusi Aksara Hukum atau penyelenggara terkait akan menyampaikan pemberitahuan melalui saluran komunikasi yang tersedia.</p>
+    <p>Perubahan tersebut tetap harus memperhatikan hak dan kewajiban peserta yang telah timbul berdasarkan pendaftaran, pembayaran, kesepakatan, dan ketentuan peraturan perundang-undangan yang berlaku.</p>
+    <p>Dalam hal suatu kegiatan diselenggarakan melalui kerja sama dengan lembaga, institusi, narasumber, atau mitra lainnya, hubungan hukum serta tanggung jawab masing-masing pihak mengikuti kesepakatan yang berlaku.</p>
+    <p>Pencantuman nama, logo, atau identitas mitra pada website maupun materi publikasi tidak dengan sendirinya menunjukkan adanya hubungan kepemilikan, afiliasi permanen, atau perwakilan hukum di luar kerja sama yang secara khusus disepakati.</p>
+
+    <h2>6. Batasan Tanggung Jawab</h2>
+    <p>Penggunaan informasi yang tersedia pada website LawOn.id merupakan tanggung jawab masing-masing pengunjung dengan tetap memperhatikan tujuan, sifat, dan keterbatasan informasi yang disajikan.</p>
+    <p>PT Solusi Aksara Hukum tidak bertanggung jawab atas keputusan atau tindakan yang diambil oleh pengunjung semata-mata berdasarkan informasi umum yang tersedia pada website LawOn.id tanpa mempertimbangkan fakta, keadaan, dan ketentuan hukum yang relevan.</p>
+    <p>Namun demikian, ketentuan pembatasan tanggung jawab ini tidak dimaksudkan untuk menghapus, mengalihkan, atau mengecualikan tanggung jawab PT Solusi Aksara Hukum atas tindakan, kelalaian, pelanggaran kewajiban, atau perbuatan lain yang berdasarkan peraturan perundang-undangan tetap menjadi tanggung jawab PT Solusi Aksara Hukum.</p>
+
+    <h2>7. Hak Kekayaan Intelektual</h2>
+    <p>Seluruh konten yang tersedia pada website LawOn.id, termasuk namun tidak terbatas pada artikel, tulisan, desain, identitas visual, logo, materi edukasi, foto, ilustrasi, dokumentasi, dan elemen lainnya, dilindungi berdasarkan ketentuan peraturan perundang-undangan mengenai hak cipta dan hak kekayaan intelektual.</p>
+    <p>Pengunjung diperbolehkan mengakses dan menggunakan informasi untuk kepentingan pribadi, pendidikan, penelitian, dan referensi dengan tetap memperhatikan ketentuan penggunaan yang diperbolehkan berdasarkan peraturan perundang-undangan serta mencantumkan sumber secara patut.</p>
+    <p>Penggandaan, pengubahan, pendistribusian, publikasi ulang, atau penggunaan konten untuk tujuan komersial harus memperoleh izin dari pemegang hak yang bersangkutan, kecuali ditentukan lain berdasarkan peraturan perundang-undangan.</p>
+    <p>Konten yang berasal dari pihak ketiga tetap menjadi hak pemegang hak masing-masing dan penggunaannya tunduk pada ketentuan yang berlaku.</p>
+
+    <h2>8. Tautan dan Layanan Pihak Ketiga</h2>
+    <p>Website LawOn.id dapat menyediakan tautan menuju website, platform, atau sumber informasi milik pihak ketiga untuk memberikan kemudahan akses dan referensi tambahan kepada pengunjung.</p>
+    <p>PT Solusi Aksara Hukum tidak memiliki kendali langsung terhadap seluruh isi, kebijakan, keamanan, maupun praktik pengelolaan informasi pada website pihak ketiga tersebut.</p>
+    <p>Pengunjung disarankan untuk membaca syarat penggunaan dan kebijakan privasi masing-masing platform sebelum mengakses atau menggunakan layanan yang disediakan pihak ketiga.</p>
+
+    <h2>9. Penggunaan Website Secara Bertanggung Jawab</h2>
+    <p>Pengunjung wajib menggunakan website LawOn.id secara bertanggung jawab dan tidak melakukan tindakan yang bertentangan dengan peraturan perundang-undangan, kesusilaan, kepatutan, maupun hak pihak lain.</p>
+    <p>Pengunjung dilarang menggunakan website untuk tujuan yang dapat mengganggu keamanan, integritas, ketersediaan, atau fungsi website, termasuk melakukan akses tanpa hak, penyalahgunaan sistem, penyebaran konten yang melanggar hukum, atau tindakan lain yang dapat merugikan PT Solusi Aksara Hukum maupun pihak lainnya.</p>
+
+    <h2>10. Perubahan Disclaimer</h2>
+    <p>PT Solusi Aksara Hukum berhak melakukan perubahan atau pembaruan terhadap Disclaimer ini dari waktu ke waktu untuk menyesuaikan perkembangan layanan, pengelolaan website, dan perubahan ketentuan peraturan perundang-undangan.</p>
+    <p>Setiap perubahan akan dipublikasikan melalui halaman Disclaimer pada website LawOn.id dengan mencantumkan tanggal pembaruan terakhir.</p>
+
+    <h2>11. Kontak</h2>
+    <p>Apabila terdapat pertanyaan, klarifikasi, keberatan, atau pemberitahuan mengenai informasi yang dipublikasikan pada website LawOn.id, pengunjung dapat menghubungi:</p>
+    <KontakResmi />
   </div>
 </Base>

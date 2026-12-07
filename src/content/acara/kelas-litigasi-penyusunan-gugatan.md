@@ -16,7 +16,7 @@ tampilkan_poster: true
 foto: []
 ---
 
-Kelas daring tentang penyusunan gugatan perdata. Kuota terbatas. Pemateri: I Made Wirangga Kusuma, Assistant Manager PT Pegadaian (Persero).
+Kelas daring tentang penyusunan gugatan perdata. Kuota terbatas. Pemateri: I Made Wirangga Kusuma, Hakim Pengadilan Negeri Labuan Bajo.
 
 ## Manfaat
 

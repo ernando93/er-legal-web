@@ -1,18 +1,247 @@
 ---
+// Teks resmi dari klien (KebijakanPrivasi LawOn.id.pdf, 6 Des 2026). Ubah hanya atas permintaan klien.
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import KontakResmi from '../components/KontakResmi.astro';
 ---
 <Base title="Kebijakan Privasi">
   <div class="page-head"><div class="wrap"><h1>Kebijakan Privasi</h1></div></div>
   <div class="wrap doc">
-    <p>Kebijakan ini berlaku untuk website {site.name} yang dikelola {site.entity}.</p>
-    <h2>Data yang kami terima</h2>
-    <p>Nama, nomor WhatsApp, email, layanan yang dipilih, dan pesan yang Anda isi di formulir kontak.</p>
-    <h2>Tujuan penggunaan</h2>
-    <p>Data digunakan untuk menanggapi permintaan Anda, baik untuk konsultasi, program edukasi, maupun informasi hukum. Kami tidak menjual data Anda.</p>
-    <h2>Penyimpanan dan keamanan</h2>
-    <p>Data disimpan selama diperlukan untuk tujuan tersebut atau sesuai kewajiban hukum yang berlaku.</p>
-    <h2>Hak Anda</h2>
-    <p>Anda dapat meminta akses, perbaikan, atau penghapusan data, serta menarik persetujuan, dengan menghubungi <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p class="doc-tgl">Terakhir diperbarui: 6 Desember 2026</p>
+
+    <h2>1. Pendahuluan</h2>
+    <p>PT Solusi Aksara Hukum selaku pengelola website LawOn.id menghargai dan berkomitmen untuk menjaga kerahasiaan, keamanan, serta pelindungan data pribadi setiap pengunjung dan pengguna layanan.</p>
+    <p>Kebijakan Privasi ini menjelaskan bagaimana PT Solusi Aksara Hukum memperoleh, mengumpulkan, menggunakan, menyimpan, mengelola, melindungi, mengungkapkan, dan menghapus data pribadi dalam rangka penyelenggaraan website LawOn.id dan layanan yang tersedia di dalamnya.</p>
+    <p>Kebijakan Privasi ini disusun dengan memperhatikan ketentuan peraturan perundang-undangan yang berlaku di Indonesia, khususnya Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi beserta peraturan pelaksanaannya.</p>
+    <p>Dengan mengakses atau menggunakan website LawOn.id, pengguna diharapkan telah membaca dan memahami Kebijakan Privasi ini.</p>
+
+    <h2>2. Identitas Pengelola dan Pengendali Data Pribadi</h2>
+    <p>Website LawOn.id dikelola oleh <strong>PT SOLUSI AKSARA HUKUM</strong>, selanjutnya disebut sebagai "Pengelola".</p>
+    <p>Dalam hal PT Solusi Aksara Hukum menentukan tujuan dan melakukan kendali atas pemrosesan data pribadi pengguna, PT Solusi Aksara Hukum bertindak sebagai Pengendali Data Pribadi sesuai dengan ketentuan peraturan perundang-undangan.</p>
+    <p>Informasi dan kontak Pengelola:</p>
+    <KontakResmi />
+
+    <h2>3. Jenis Data Pribadi yang Dikumpulkan</h2>
+    <p>Dalam rangka penyelenggaraan website dan pemberian layanan, Pengelola dapat mengumpulkan dan memproses data pribadi yang diberikan secara langsung oleh pengguna maupun yang diperoleh melalui penggunaan website.</p>
+    <p>Jenis data pribadi yang dapat diproses meliputi:</p>
+    <h3>A. Data Identitas</h3>
+    <p>Data identitas yang diperlukan untuk keperluan administrasi dan penyelenggaraan layanan, antara lain:</p>
+    <ul>
+      <li>Nama lengkap;</li>
+      <li>Informasi identitas lainnya yang relevan dengan layanan;</li>
+      <li>Tempat dan tanggal lahir apabila diperlukan;</li>
+      <li>Informasi profesi atau pekerjaan;</li>
+      <li>Instansi atau institusi asal.</li>
+    </ul>
+    <h3>B. Data Kontak</h3>
+    <p>Data yang digunakan untuk komunikasi dan penyampaian informasi kepada pengguna, antara lain:</p>
+    <ul>
+      <li>Alamat email;</li>
+      <li>Nomor telepon atau WhatsApp;</li>
+      <li>Alamat domisili apabila diperlukan.</li>
+    </ul>
+    <h3>C. Data Pendidikan dan Profesional</h3>
+    <p>Dalam hal diperlukan untuk kegiatan atau layanan tertentu, Pengelola dapat memproses:</p>
+    <ul>
+      <li>Riwayat pendidikan;</li>
+      <li>Latar belakang pekerjaan atau profesi;</li>
+      <li>Pengalaman kerja;</li>
+      <li>Informasi kompetensi dan sertifikasi;</li>
+      <li>Informasi profesional lainnya yang relevan.</li>
+    </ul>
+    <h3>D. Data Administrasi dan Keikutsertaan Kegiatan</h3>
+    <p>Dalam rangka penyelenggaraan seminar, pelatihan, webinar, sertifikasi, dan kegiatan lainnya, Pengelola dapat memproses:</p>
+    <ul>
+      <li>Informasi pendaftaran peserta;</li>
+      <li>Status pembayaran apabila relevan;</li>
+      <li>Data kehadiran dan partisipasi;</li>
+      <li>Dokumentasi kegiatan;</li>
+      <li>Hasil evaluasi atau penilaian apabila diperlukan;</li>
+      <li>Informasi penerbitan sertifikat;</li>
+      <li>Informasi administrasi lainnya yang relevan.</li>
+    </ul>
+    <h3>E. Data Teknis dan Aktivitas Website</h3>
+    <p>Pada saat pengguna mengakses website LawOn.id, sistem dapat mengumpulkan informasi teknis tertentu, sepanjang fitur tersebut tersedia dan digunakan, antara lain:</p>
+    <ul>
+      <li>Alamat Internet Protocol (IP);</li>
+      <li>Jenis perangkat dan sistem operasi;</li>
+      <li>Jenis browser;</li>
+      <li>Waktu dan tanggal akses;</li>
+      <li>Halaman yang dikunjungi;</li>
+      <li>Informasi teknis terkait aktivitas penggunaan website.</li>
+    </ul>
+    <p>Pengelola berupaya membatasi pengumpulan data pribadi hanya pada informasi yang relevan, diperlukan, dan sesuai dengan tujuan pemrosesannya.</p>
+    <p>Pengelola tidak bermaksud mengumpulkan data pribadi yang tidak relevan dengan layanan yang diberikan.</p>
+
+    <h2>4. Sumber Perolehan Data Pribadi</h2>
+    <p>Data pribadi pengguna dapat diperoleh melalui beberapa sumber, antara lain:</p>
+    <ol>
+      <li>Data yang diberikan secara langsung oleh pengguna melalui formulir, pendaftaran, email, WhatsApp, atau saluran komunikasi lainnya;</li>
+      <li>Data yang disampaikan ketika pengguna mengikuti kegiatan atau menggunakan layanan LawOn.id;</li>
+      <li>Data yang diperoleh secara otomatis melalui penggunaan website dan teknologi pendukungnya;</li>
+      <li>Data yang diperoleh dari pihak ketiga atau mitra kerja sama sepanjang memiliki dasar pemrosesan yang sah dan sesuai dengan ketentuan peraturan perundang-undangan.</li>
+    </ol>
+    <p>Pengelola akan memperhatikan keabsahan sumber dan relevansi data pribadi yang diperoleh sebelum melakukan pemrosesan.</p>
+
+    <h2>5. Tujuan Pemrosesan Data Pribadi</h2>
+    <p>Pengelola melakukan pemrosesan data pribadi untuk tujuan yang sah, spesifik, dan telah ditentukan, antara lain:</p>
+    <ol>
+      <li>Mengelola, mengoperasikan, dan memelihara website LawOn.id;</li>
+      <li>Menyediakan informasi, publikasi, dan layanan edukasi hukum;</li>
+      <li>Memproses pertanyaan, permintaan informasi, kritik, saran, dan komunikasi dari pengguna;</li>
+      <li>Mengelola pendaftaran dan administrasi seminar, pelatihan, webinar, sertifikasi, serta kegiatan lainnya;</li>
+      <li>Menyampaikan konfirmasi pendaftaran, jadwal kegiatan, perubahan informasi, dan pemberitahuan lainnya;</li>
+      <li>Mendukung pelaksanaan administrasi peserta, dokumentasi, evaluasi, dan penerbitan sertifikat apabila relevan;</li>
+      <li>Melakukan koordinasi dengan narasumber, pengajar, asesor, atau mitra penyelenggara kegiatan;</li>
+      <li>Meningkatkan kualitas layanan, keamanan, dan pengalaman pengguna;</li>
+      <li>Melakukan analisis penggunaan website sepanjang diperlukan dan memiliki dasar pemrosesan yang sah;</li>
+      <li>Memenuhi kewajiban berdasarkan peraturan perundang-undangan;</li>
+      <li>Melaksanakan tujuan lain yang telah diinformasikan kepada pengguna dan memiliki dasar pemrosesan yang sah.</li>
+    </ol>
+    <p>Data pribadi tidak akan digunakan untuk tujuan yang tidak sesuai dengan tujuan awal pengumpulan tanpa terlebih dahulu memenuhi persyaratan hukum yang berlaku.</p>
+
+    <h2>6. Dasar Pemrosesan Data Pribadi</h2>
+    <p>Pengelola melakukan pemrosesan data pribadi berdasarkan dasar pemrosesan yang sah sebagaimana diatur dalam Pasal 20 Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, yaitu:</p>
+    <ol>
+      <li>Persetujuan yang sah secara eksplisit dari Subjek Data Pribadi untuk satu atau beberapa tujuan tertentu;</li>
+      <li>Pemenuhan kewajiban perjanjian dalam hal Subjek Data Pribadi merupakan salah satu pihak atau untuk memenuhi permintaan Subjek Data Pribadi pada saat akan melakukan perjanjian;</li>
+      <li>Pemenuhan kewajiban hukum Pengelola berdasarkan peraturan perundang-undangan;</li>
+      <li>Pemenuhan pelindungan kepentingan vital Subjek Data Pribadi;</li>
+      <li>Pelaksanaan tugas dalam rangka kepentingan umum, pelayanan publik, atau pelaksanaan kewenangan berdasarkan peraturan perundang-undangan; dan/atau</li>
+      <li>Pemenuhan kepentingan sah lainnya dengan memperhatikan tujuan, kebutuhan, serta keseimbangan antara kepentingan Pengelola dan hak Subjek Data Pribadi.</li>
+    </ol>
+    <p>Dalam hal pemrosesan data pribadi memerlukan persetujuan, Pengelola akan memberikan informasi mengenai tujuan, jenis data, jangka waktu pemrosesan, serta hak Subjek Data Pribadi sebelum persetujuan diberikan.</p>
+    <p>Persetujuan dapat diberikan secara tertulis atau terekam, termasuk melalui sarana elektronik sesuai dengan ketentuan peraturan perundang-undangan.</p>
+    <p>Pengguna berhak menarik kembali persetujuan yang telah diberikan dengan memperhatikan ketentuan hukum yang berlaku.</p>
+    <p>Penarikan persetujuan tidak memengaruhi keabsahan pemrosesan yang telah dilakukan sebelum penarikan persetujuan tersebut.</p>
+
+    <h2>7. Penggunaan dan Pengungkapan Data Pribadi kepada Pihak Ketiga</h2>
+    <p>Pengelola menjaga kerahasiaan data pribadi pengguna dan tidak memperjualbelikan data pribadi kepada pihak lain.</p>
+    <p>Dalam keadaan tertentu, data pribadi dapat diberikan atau diungkapkan kepada pihak ketiga sepanjang memiliki dasar pemrosesan yang sah dan diperlukan untuk tujuan tertentu, antara lain:</p>
+    <ol>
+      <li>Mitra penyelenggara kegiatan, lembaga pendidikan, atau institusi yang bekerja sama dengan LawOn.id;</li>
+      <li>Narasumber, pengajar, asesor, atau lembaga sertifikasi sepanjang diperlukan untuk penyelenggaraan kegiatan;</li>
+      <li>Penyedia layanan teknologi informasi, hosting, penyimpanan data, dan pengelolaan website;</li>
+      <li>Penyedia layanan komunikasi dan administrasi;</li>
+      <li>Pihak profesional atau konsultan yang memberikan dukungan terhadap kegiatan operasional Pengelola;</li>
+      <li>Instansi pemerintah atau pihak berwenang berdasarkan kewajiban hukum yang sah.</li>
+    </ol>
+    <p>Pengungkapan data pribadi dilakukan secara terbatas dan proporsional sesuai dengan tujuan pemrosesannya.</p>
+    <p>Dalam hal pemrosesan dilakukan melalui penyedia layanan atau Prosesor Data Pribadi, Pengelola akan memastikan adanya pengaturan mengenai kewajiban, tanggung jawab, dan pelindungan data pribadi sesuai dengan ketentuan peraturan perundang-undangan.</p>
+
+    <h2>8. Penyimpanan dan Jangka Waktu Retensi Data Pribadi</h2>
+    <p>Pengelola menyimpan data pribadi selama diperlukan untuk memenuhi tujuan pengumpulan dan pemrosesan data pribadi.</p>
+    <p>Jangka waktu penyimpanan ditentukan dengan mempertimbangkan:</p>
+    <ol>
+      <li>Tujuan pengumpulan dan pemrosesan data pribadi;</li>
+      <li>Kebutuhan administrasi dan operasional;</li>
+      <li>Kebutuhan dokumentasi kegiatan;</li>
+      <li>Kewajiban penyimpanan berdasarkan peraturan perundang-undangan;</li>
+      <li>Penyelesaian kewajiban, sengketa, atau permasalahan hukum yang masih berlangsung.</li>
+    </ol>
+    <p>Jangka waktu penyimpanan dapat berbeda berdasarkan jenis dan tujuan penggunaan data pribadi.</p>
+    <p>Apabila data pribadi tidak lagi diperlukan dan tidak terdapat dasar hukum untuk mempertahankan penyimpanannya, Pengelola akan melakukan penghapusan, pemusnahan, atau anonimisasi sesuai dengan ketentuan peraturan perundang-undangan.</p>
+    <p>Pengelola menerapkan kebijakan retensi data pribadi sebagai bagian dari tata kelola pemrosesan data pribadi.</p>
+
+    <h2>9. Keamanan dan Kerahasiaan Data Pribadi</h2>
+    <p>Pengelola berupaya menerapkan langkah-langkah teknis dan organisatoris yang diperlukan untuk menjaga keamanan dan kerahasiaan data pribadi pengguna.</p>
+    <p>Langkah pelindungan tersebut dapat meliputi:</p>
+    <ol>
+      <li>Pembatasan akses terhadap data pribadi hanya kepada pihak yang memiliki kewenangan;</li>
+      <li>Pengendalian penggunaan dan pengelolaan data pribadi;</li>
+      <li>Pengamanan sistem dan infrastruktur teknologi informasi;</li>
+      <li>Pengawasan terhadap akses dan penggunaan data pribadi;</li>
+      <li>Pengelolaan risiko keamanan informasi;</li>
+      <li>Penanganan insiden keamanan dan kegagalan pelindungan data pribadi.</li>
+    </ol>
+    <p>Pengelola akan melakukan evaluasi dan peningkatan langkah pengamanan secara berkala sesuai dengan kebutuhan dan perkembangan teknologi.</p>
+    <p>Meskipun demikian, tidak ada sistem elektronik yang dapat menjamin keamanan secara mutlak. Oleh karena itu, pengguna juga diharapkan menjaga kerahasiaan informasi akun dan perangkat yang digunakan untuk mengakses layanan.</p>
+
+    <h2>10. Kegagalan Pelindungan Data Pribadi</h2>
+    <p>Dalam hal terjadi kegagalan pelindungan data pribadi, Pengelola akan melakukan langkah penanganan, mitigasi, dan pemulihan yang diperlukan sesuai dengan tingkat risiko dan dampak insiden.</p>
+    <p>Pengelola akan menyampaikan pemberitahuan secara tertulis kepada Subjek Data Pribadi dan lembaga yang berwenang paling lambat 3 x 24 (tiga kali dua puluh empat) jam sesuai dengan ketentuan Pasal 46 Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+    <p>Pemberitahuan tersebut sekurang-kurangnya memuat:</p>
+    <ol>
+      <li>Data pribadi yang terungkap;</li>
+      <li>Waktu dan cara terjadinya kegagalan pelindungan data pribadi;</li>
+      <li>Upaya penanganan dan pemulihan yang telah atau akan dilakukan oleh Pengelola.</li>
+    </ol>
+    <p>Dalam hal diwajibkan berdasarkan peraturan perundang-undangan, Pengelola juga akan menyampaikan pemberitahuan kepada masyarakat.</p>
+
+    <h2>11. Cookies dan Teknologi Sejenis</h2>
+    <p>Website LawOn.id dapat menggunakan cookies atau teknologi sejenis sepanjang fitur tersebut diterapkan pada website.</p>
+    <p>Cookies merupakan informasi berukuran kecil yang disimpan pada perangkat pengguna untuk membantu fungsi website, mengingat preferensi pengguna, meningkatkan pengalaman akses, dan mendukung analisis penggunaan website.</p>
+    <p>Penggunaan cookies dapat mencakup:</p>
+    <ol>
+      <li>Cookies yang diperlukan untuk mendukung fungsi dasar website;</li>
+      <li>Cookies untuk menyimpan preferensi pengguna;</li>
+      <li>Cookies untuk analisis penggunaan website, apabila diterapkan;</li>
+      <li>Teknologi sejenis yang digunakan untuk mendukung fungsi dan keamanan website.</li>
+    </ol>
+    <p>Pengguna dapat mengatur atau menonaktifkan cookies melalui pengaturan browser masing-masing.</p>
+    <p>Dalam hal website menggunakan cookies yang tidak diperlukan untuk fungsi dasar website atau teknologi pelacakan pihak ketiga, Pengelola akan menyediakan informasi dan mekanisme persetujuan atau pengaturan sesuai dengan ketentuan yang berlaku.</p>
+    <p>Penonaktifan cookies tertentu dapat memengaruhi fungsi dan kenyamanan penggunaan website.</p>
+
+    <h2>12. Hak Subjek Data Pribadi</h2>
+    <p>Sesuai dengan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, pengguna sebagai Subjek Data Pribadi memiliki hak-hak yang dijamin berdasarkan peraturan perundang-undangan, antara lain:</p>
+    <ol>
+      <li>Memperoleh informasi mengenai identitas pihak yang meminta data pribadi, dasar kepentingan hukum, tujuan permintaan dan penggunaan data pribadi, serta akuntabilitas pihak yang meminta data pribadi;</li>
+      <li>Melengkapi, memperbarui, dan memperbaiki data pribadi;</li>
+      <li>Memperoleh akses dan salinan data pribadi;</li>
+      <li>Mengakhiri pemrosesan, menghapus, dan/atau memusnahkan data pribadi sesuai ketentuan hukum;</li>
+      <li>Menarik kembali persetujuan pemrosesan data pribadi;</li>
+      <li>Mengajukan keberatan terhadap keputusan yang hanya didasarkan pada pemrosesan otomatis yang menimbulkan akibat hukum atau dampak signifikan;</li>
+      <li>Membatasi atau menunda pemrosesan data pribadi sesuai ketentuan hukum;</li>
+      <li>Mengajukan gugatan dan menerima ganti rugi sesuai ketentuan peraturan perundang-undangan;</li>
+      <li>Menggunakan dan mengirimkan data pribadi tentang dirinya kepada Pengendali Data Pribadi lainnya sepanjang memenuhi persyaratan yang ditentukan oleh peraturan perundang-undangan.</li>
+    </ol>
+    <p>Pelaksanaan hak Subjek Data Pribadi dilakukan dengan memperhatikan ketentuan hukum, termasuk pengecualian dan pembatasan hak yang secara sah diatur dalam peraturan perundang-undangan.</p>
+
+    <h2>13. Mekanisme Permintaan Hak Subjek Data Pribadi</h2>
+    <p>Pengguna dapat mengajukan permintaan pelaksanaan hak atas data pribadi melalui kontak resmi LawOn.id dengan menyampaikan informasi yang diperlukan untuk proses verifikasi.</p>
+    <p>Permintaan tersebut dapat berupa:</p>
+    <ol>
+      <li>Permintaan akses atau salinan data pribadi;</li>
+      <li>Permintaan perbaikan atau pembaruan data pribadi;</li>
+      <li>Permintaan penghentian pemrosesan data pribadi;</li>
+      <li>Permintaan penghapusan atau pemusnahan data pribadi;</li>
+      <li>Penarikan persetujuan pemrosesan data pribadi;</li>
+      <li>Pengajuan keberatan atau pengaduan terkait pemrosesan data pribadi.</li>
+    </ol>
+    <p>Pengelola akan melakukan verifikasi terhadap identitas pemohon dan menindaklanjuti setiap permintaan sesuai dengan jenis permintaan, dasar pemrosesan, serta jangka waktu yang ditentukan berdasarkan peraturan perundang-undangan.</p>
+    <p>Dalam hal permintaan tidak dapat dipenuhi seluruhnya atau sebagian karena adanya kewajiban hukum, kepentingan hukum yang sah, atau alasan lain yang diperbolehkan berdasarkan peraturan perundang-undangan, Pengelola akan menyampaikan alasan penolakan atau pembatasan pemenuhan hak tersebut kepada pemohon.</p>
+
+    <h2>14. Transfer Data Pribadi ke Luar Wilayah Indonesia</h2>
+    <p>Dalam hal terdapat kebutuhan pemrosesan atau transfer data pribadi ke luar wilayah Indonesia, Pengelola akan memastikan bahwa kegiatan tersebut dilakukan sesuai dengan persyaratan dan mekanisme pelindungan data pribadi berdasarkan peraturan perundang-undangan.</p>
+    <p>Transfer data pribadi ke luar wilayah Indonesia dilakukan dengan memperhatikan:</p>
+    <ol>
+      <li>Tingkat pelindungan data pribadi yang setara atau lebih tinggi pada negara penerima;</li>
+      <li>Apabila persyaratan tersebut tidak terpenuhi, adanya pelindungan data pribadi yang memadai dan bersifat mengikat;</li>
+      <li>Apabila kedua mekanisme tersebut tidak dapat dipenuhi, persetujuan Subjek Data Pribadi sesuai dengan persyaratan hukum yang berlaku.</li>
+    </ol>
+    <p>Pengelola akan memberikan informasi kepada Subjek Data Pribadi mengenai transfer data pribadi apabila diwajibkan berdasarkan ketentuan peraturan perundang-undangan.</p>
+
+    <h2>15. Pelindungan Data Pribadi Anak</h2>
+    <p>Pengelola memberikan perhatian khusus terhadap pelindungan data pribadi anak.</p>
+    <p>Dalam hal website atau kegiatan LawOn.id melibatkan pengumpulan dan pemrosesan data pribadi anak, Pengelola akan menerapkan persyaratan persetujuan orang tua dan/atau wali serta mekanisme verifikasi sesuai dengan ketentuan peraturan perundang-undangan.</p>
+    <p>Data pribadi anak hanya akan diproses sepanjang diperlukan untuk tujuan yang sah dan dengan memperhatikan kepentingan terbaik bagi anak.</p>
+
+    <h2>16. Pengambilan Keputusan Otomatis dan Pemantauan Aktivitas</h2>
+    <p>Dalam hal website menggunakan teknologi pemrosesan otomatis atau mekanisme pemantauan aktivitas pengguna, Pengelola akan memperhatikan hak Subjek Data Pribadi dan ketentuan peraturan perundang-undangan.</p>
+    <p>Pengguna berhak mengajukan keberatan terhadap keputusan yang hanya didasarkan pada pemrosesan otomatis, termasuk pemrofilan, yang menimbulkan akibat hukum atau dampak signifikan terhadap Subjek Data Pribadi sesuai dengan ketentuan hukum.</p>
+
+    <h2>17. Tautan dan Layanan Pihak Ketiga</h2>
+    <p>Website LawOn.id dapat memuat tautan menuju website atau platform pihak ketiga untuk memberikan kemudahan akses informasi kepada pengguna.</p>
+    <p>Pengelola tidak memiliki kendali langsung terhadap kebijakan privasi, keamanan, maupun praktik pemrosesan data pribadi yang dilakukan oleh pihak ketiga tersebut.</p>
+    <p>Pengguna disarankan untuk membaca kebijakan privasi masing-masing platform sebelum memberikan informasi atau data pribadi kepada pihak ketiga.</p>
+
+    <h2>18. Perubahan Kebijakan Privasi</h2>
+    <p>Pengelola berhak melakukan perubahan dan pembaruan terhadap Kebijakan Privasi ini dari waktu ke waktu untuk menyesuaikan perkembangan layanan, teknologi, kebutuhan operasional, dan perubahan peraturan perundang-undangan.</p>
+    <p>Dalam hal perubahan tersebut berdampak terhadap tujuan, dasar, jenis, atau mekanisme pemrosesan data pribadi, Pengelola akan memberikan pemberitahuan kepada pengguna dan memperoleh persetujuan kembali apabila diwajibkan berdasarkan ketentuan peraturan perundang-undangan.</p>
+    <p>Setiap perubahan akan dipublikasikan melalui halaman Kebijakan Privasi pada website LawOn.id dengan mencantumkan tanggal pembaruan terakhir.</p>
+
+    <h2>19. Kontak dan Pengaduan</h2>
+    <p>Apabila pengguna memiliki pertanyaan, permintaan, keberatan, atau pengaduan mengenai pengumpulan, penggunaan, dan pemrosesan data pribadi, pengguna dapat menghubungi Pengelola melalui:</p>
+    <KontakResmi subjek="Permintaan Informasi dan Pelindungan Data Pribadi" />
+    <p>Pengelola akan melakukan verifikasi dan menindaklanjuti setiap permintaan atau pengaduan sesuai dengan ketentuan peraturan perundang-undangan.</p>
   </div>
 </Base>
